@@ -11,7 +11,7 @@ export default function TrustStrip() {
   return (
     <section
       id="trust"
-      className="border-y border-black/8 bg-white"
+      className="border-y border-black/10 bg-white"
       aria-label="Brand credentials"
     >
       <div className="mx-auto max-w-7xl px-5 py-8 sm:px-8 lg:px-10">
