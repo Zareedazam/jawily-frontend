@@ -26,10 +26,6 @@ export default function Navbar() {
   }, []);
 
   useEffect(() => {
-    setOpen(false);
-  }, [pathname]);
-
-  useEffect(() => {
     document.body.style.overflow = open ? "hidden" : "";
     return () => {
       document.body.style.overflow = "";
@@ -37,6 +33,8 @@ export default function Navbar() {
   }, [open]);
 
   const solid = scrolled || !isHome || open;
+
+  const closeMenu = () => setOpen(false);
 
   return (
     <header
@@ -49,6 +47,7 @@ export default function Navbar() {
       <nav className="mx-auto flex h-16 max-w-7xl items-center justify-between px-5 sm:h-20 sm:px-8 lg:px-10">
         <Link
           href="/"
+          onClick={closeMenu}
           className={`group flex min-h-11 items-center gap-3 transition-opacity hover:opacity-80 ${
             solid ? "text-black" : "text-white"
           }`}
@@ -92,7 +91,7 @@ export default function Navbar() {
 
         <button
           type="button"
-          className={`relative z-50 flex h-11 w-11 flex-col items-center justify-center gap-[6px] md:hidden ${
+          className={`relative z-[60] flex h-11 w-11 flex-col items-center justify-center gap-[7px] md:hidden ${
             solid ? "text-black" : "text-white"
           }`}
           aria-label={open ? "Close menu" : "Open menu"}
@@ -100,28 +99,30 @@ export default function Navbar() {
           onClick={() => setOpen((v) => !v)}
         >
           <span
-            className={`block h-px w-6 origin-center bg-current transition-transform duration-300 ${
-              open ? "translate-y-[7px] rotate-45" : ""
+            className={`block h-0.5 w-6 origin-center bg-current transition-transform duration-300 ${
+              open ? "translate-y-[9px] rotate-45" : ""
             }`}
           />
           <span
-            className={`block h-px w-6 bg-current transition-opacity duration-300 ${
+            className={`block h-0.5 w-6 bg-current transition-opacity duration-300 ${
               open ? "opacity-0" : "opacity-100"
             }`}
           />
           <span
-            className={`block h-px w-6 origin-center bg-current transition-transform duration-300 ${
-              open ? "-translate-y-[7px] -rotate-45" : ""
+            className={`block h-0.5 w-6 origin-center bg-current transition-transform duration-300 ${
+              open ? "-translate-y-[9px] -rotate-45" : ""
             }`}
           />
         </button>
       </nav>
 
-      {/* Mobile menu */}
       <div
         className={`fixed inset-0 top-0 z-40 bg-white transition-transform duration-500 ease-out md:hidden ${
-          open ? "translate-x-0" : "translate-x-full"
+          open
+            ? "translate-x-0 pointer-events-auto"
+            : "translate-x-full pointer-events-none"
         }`}
+        aria-hidden={!open}
       >
         <div className="flex h-full flex-col px-8 pt-28">
           <ul className="flex flex-col gap-2">
@@ -140,6 +141,7 @@ export default function Navbar() {
                 >
                   <Link
                     href={link.href}
+                    onClick={closeMenu}
                     className={`flex min-h-14 items-center font-serif text-4xl tracking-wide ${
                       active ? "text-black" : "text-black/35"
                     }`}

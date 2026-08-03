@@ -20,14 +20,14 @@ export default function Hero() {
 
       <div className="relative z-10 mx-auto w-full max-w-7xl px-5 pb-20 pt-36 sm:px-8 sm:pb-24 lg:px-10 lg:pb-28">
         <div className="flex max-w-2xl flex-col items-start">
-          <div className="hero-animate mb-6 flex items-center gap-4 text-white sm:mb-8 sm:gap-5">
-            <Logo className="h-14 w-14 sm:h-16 sm:w-16 lg:h-[4.5rem] lg:w-[4.5rem]" />
-            <h1 className="font-serif text-5xl leading-none tracking-[0.12em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
+          <div className="hero-animate mb-6 flex items-center gap-3 text-white sm:mb-8 sm:gap-5">
+            <Logo className="h-12 w-12 shrink-0 sm:h-16 sm:w-16 lg:h-[4.5rem] lg:w-[4.5rem]" />
+            <h1 className="font-serif text-[2.65rem] leading-none tracking-[0.1em] text-white sm:text-6xl md:text-7xl lg:text-8xl">
               BULL HIDE
             </h1>
           </div>
 
-          <p className="hero-animate hero-animate-delay-1 font-serif text-2xl leading-snug tracking-wide text-white/90 sm:text-3xl md:text-4xl">
+          <p className="hero-animate hero-animate-delay-1 font-serif text-xl leading-snug tracking-wide text-white/90 sm:text-3xl md:text-4xl">
             Crafted with Integrity
           </p>
 
